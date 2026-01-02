@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | My Orders</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/customer-orders.js" defer></script>
+
+  <style>
+    .order-status-pill {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.9);
+    }
+    body.dark-mode .order-status-pill {
+      background: rgba(0,0,0,0.7);
+    }
+    .order-items {
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      margin-left: 1rem;
+    }
+    .order-feedback-form {
+      margin-top: 0.5rem;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 0.4rem;
+      font-size: 0.8rem;
+    }
+    .delivery-track {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+    }
+    .delivery-track-line {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: #e0e0e0;
+      position: relative;
+      overflow: hidden;
+    }
+    .delivery-track-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      transition: width 0.4s ease;
+    }
+    .stats-card {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">GreenBasket</div>
+          <div class="logo-text-sub">My Orders</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="customer-orders.html">My Orders</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="farmer-portfolio.html">Farmer Stories</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="login-warning" class="card" style="display:none;">
+        <div class="card-title">Login required</div>
+        <p class="card-subtitle">
+          Please login as a customer to view your orders.
+        </p>
+        <a href="login.html" class="btn btn-primary" style="margin-top:0.5rem;">Go to Login</a>
+      </section>
+
+      <section id="orders-section" style="display:none;">
+        <div class="card ai-card">
+          <div class="card-title">Your recent orders</div>
+          <p class="card-subtitle">
+            Track delivery status, see your reward points and approximate carbon footprint savings.
+          </p>
+          <div id="orders-stats" class="stats-card" style="margin-top:0.6rem;"></div>
+        </div>
+
+        <div id="orders-list" class="simple-grid" style="margin-top:0.8rem;"></div>
+
+        <p id="orders-empty" style="font-size:0.8rem; margin-top:0.6rem;"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

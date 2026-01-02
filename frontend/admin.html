@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/admin.js" defer></script>
+
+  <style>
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: #777;
+    }
+    .progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.05);
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0;
+      transition: width 0.6s ease-out;
+    }
+    .table-like {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+    }
+    .table-like th,
+    .table-like td {
+      padding: 0.35rem 0.4rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .table-like th {
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .pill {
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">Admin Dashboard</div>
+          <div class="logo-text-sub">Monitor users, orders & food waste</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Top stats -->
+      <section class="card ai-card">
+        <div class="card-title">Platform overview</div>
+        <p class="card-subtitle">
+          Below values auto-fill from backend if available, otherwise use demo analytics.
+        </p>
+        <div class="stat-grid" style="margin-top:0.8rem;">
+          <div>
+            <div class="stat-label">Total users</div>
+            <div class="stat-value" id="stat-users">--</div>
+            <div class="progress-bar"><div class="progress-bar-inner" id="bar-users"></div></div>
+          </div>
+          <div>
+            <div class="stat-label">Active farmers</div>
+            <div class="stat-value" id="stat-farmers">--</div>
+            <div class="progress-bar"><div class="progress-bar-inner" id="bar-farmers"></div></div>
+          </div>
+          <div>
+            <div class="stat-label">Open orders</div>
+            <div class="stat-value" id="stat-orders">--</div>
+            <div class="progress-bar"><div class="progress-bar-inner" id="bar-orders"></div></div>
+          </div>
+          <div>
+            <div class="stat-label">Waste diverted to fertilizer</div>
+            <div class="stat-value" id="stat-waste">--%</div>
+            <div class="progress-bar"><div class="progress-bar-inner" id="bar-waste"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tables -->
+      <section class="simple-grid" style="margin-top:1.4rem;">
+        <div class="card">
+          <div class="card-title">Recent orders</div>
+          <p class="card-subtitle">Dummy data or backend /api/orders/admin if connected.</p>
+          <table class="table-like" id="orders-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Farmer</th>
+                <th>Total (₹)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Farmers & performance</div>
+          <p class="card-subtitle">
+            Quick look at how top farmers are doing across sales & wastage.
+          </p>
+          <table class="table-like" id="farmers-table">
+            <thead>
+              <tr>
+                <th>Farmer</th>
+                <th>Region</th>
+                <th>Weekly orders</th>
+                <th>Wastage</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <a href="expired.html" class="btn btn-ghost" style="margin-top:0.6rem;">
+            Open Fertilizer Center page
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Delivery & routes</div>
+          <p class="card-subtitle">
+            Overview of delivery load. Use Delivery Panel for detailed routing.
+          </p>
+          <ul style="font-size:0.8rem; margin-left:1rem;" id="delivery-summary"></ul>
+          <a href="delivery.html" class="btn btn-ghost" style="margin-top:0.6rem;">
+            Open Delivery Panel
+          </a>
+        </div>
+      </section>
+      <section class="card ai-card" style="margin-bottom:1rem;">
+  <div class="card-title">Finance & Growth</div>
+  <p class="card-subtitle">
+    View revenue, sales analytics, product performance and growth metrics.
+  </p>
+  <a href="admin-finance.html" class="btn btn-primary">
+    Open Finance Dashboard
+  </a>
+</section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Login / Register</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/login-page.js" defer></script>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">GreenBasket</div>
+          <div class="logo-text-sub">Login / Register</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="simple-grid">
+      <!-- LOGIN CARD -->
+      <section class="card ai-card">
+        <div class="card-title">Login</div>
+        <p class="card-subtitle">
+          Already have an account? Login as farmer, customer or admin.
+        </p>
+        <form id="login-form" class="form">
+          <div>
+            <div class="label">Email</div>
+            <input type="email" name="email" class="input" required />
+          </div>
+          <div>
+            <div class="label">Password</div>
+            <input type="password" name="password" class="input" required />
+          </div>
+          <div id="login-message" style="font-size:0.8rem; min-height:1.2rem;"></div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+      </section>
+
+      <!-- REGISTER CARD -->
+      <section class="card">
+        <div class="card-title">Register</div>
+        <p class="card-subtitle">
+          New to GreenBasket? Create an account below.
+        </p>
+        <form id="register-form" class="form">
+          <div class="form-row">
+            <div>
+              <div class="label">Name</div>
+              <input type="text" name="name" class="input" required />
+            </div>
+            <div>
+              <div class="label">Email</div>
+              <input type="email" name="email" class="input" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <div class="label">Password</div>
+              <input type="password" name="password" class="input" required />
+            </div>
+            <div>
+              <div class="label">Role</div>
+              <select name="role" class="select" required>
+                <option value="customer">Customer</option>
+                <option value="farmer">Farmer</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="label">Phone (optional)</div>
+            <input type="text" name="phone" class="input" />
+          </div>
+          <div>
+            <div class="label">Address (optional)</div>
+            <textarea name="address" class="textarea"></textarea>
+          </div>
+          <div id="register-message" style="font-size:0.8rem; min-height:1.2rem;"></div>
+          <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Already logged in banner -->
+    <section id="already-logged-in" class="card" style="margin-top:1rem; display:none;">
+      <div class="card-title" id="logged-in-title">You are already logged in</div>
+      <p class="card-subtitle" id="logged-in-sub"></p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+        <button class="btn btn-ghost" id="go-farmer">Go to Farmer Panel</button>
+        <button class="btn btn-ghost" id="go-customer">Go to Shop</button>
+        <button class="btn btn-ghost" id="go-admin">Go to Admin</button>
+        <button class="btn" id="do-logout" style="margin-left:auto;">Logout</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

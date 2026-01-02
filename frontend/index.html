@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Sustainable Farmer-to-Customer Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Global JS -->
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+
+  <!-- Home-page specific JS -->
+  <script src="js/home.js" defer></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    /* Layout helpers for home page */
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 900px) {
+      .home-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      margin-top: 0.6rem;
+    }
+    .hero-tag {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      height: 280px;
+      background: linear-gradient(135deg, var(--primary-soft), #e8f5e9);
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+    body.dark-mode .hero-image-card {
+      background: radial-gradient(circle at top, #1b5e20, #000000);
+    }
+    .hero-image-card img {
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+      border-radius: 0 1.5rem 1.5rem 0;
+    }
+    .hero-image-stats {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background: rgba(255,255,255,0.92);
+      border-radius: 1rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.75rem;
+      box-shadow: var(--shadow-soft);
+      max-width: 220px;
+    }
+    body.dark-mode .hero-image-stats {
+      background: rgba(0, 0, 0, 0.88);
+      color: #e0f2f1;
+    }
+
+    /* Sections */
+    .section-header {
+      margin-bottom: 0.9rem;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      max-width: 540px;
+    }
+
+    /* Timeline section */
+    .timeline {
+      position: relative;
+      margin-top: 1rem;
+      padding-left: 1.4rem;
+      border-left: 2px solid var(--primary-soft);
+    }
+    .timeline-step {
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: -1.1rem;
+      top: 0.25rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+    .timeline-step-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+    .timeline-step-body {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    /* Category cards with images */
+    .category-card-img {
+      width: 100%;
+      height: 120px;
+      border-radius: 1rem;
+      object-fit: cover;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Stats band */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .stat-block {
+      padding: 0.7rem;
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .stat-number {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: #666;
+    }
+    body.dark-mode .stat-block {
+      background: rgba(0,0,0,0.7);
+    }
+
+    /* Testimonials */
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+    .testimonial-role {
+      font-size: 0.75rem;
+      color: #777;
+    }
+
+    /* Contact / footer */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr);
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .footer-meta {
+      font-size: 0.75rem;
+      color: #777;
+      margin-top: 0.5rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">GreenBasket</div>
+          <div class="logo-text-sub">Sustainable farmer-to-customer e-commerce</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="customer.html">Shop</a>
+  <a href="farmer.html">Farmer Panel</a>
+  <a href="farmer-portfolio.html">Farmer Stories</a>
+  <a href="admin.html">Admin</a>
+  <a href="login.html">Login</a>
+  <button class="theme-toggle-btn" type="button" data-theme-toggle>
+    <span>🌓</span><span class="theme-label">Light</span>
+  </button>
+</nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO SECTION -->
+      <section class="home-hero reveal-on-scroll">
+        <div>
+          <h1 class="hero-main-title">
+            Buy fresh produce <span class="hero-highlight">direct from farmers</span>,
+            with AI reducing food waste.
+          </h1>
+          <p class="hero-subtitle">
+            GreenBasket connects local farmers, eco-conscious customers and delivery partners.
+            Our system tracks freshness, routes near-expiry items to fertilizer centers and keeps
+            the interface super simple for farmers.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="customer.html" class="btn btn-primary">Start shopping</a>
+            <a href="farmer.html" class="btn btn-ghost">I am a farmer</a>
+            <a href="admin.html" class="btn btn-ghost">See admin view</a>
+          </div>
+
+          <div class="hero-tag-row">
+            <span class="hero-tag">🌱 Farmer-first design</span>
+            <span class="hero-tag">🤖 Simple AI recommendations</span>
+            <span class="hero-tag">♻️ Fertilizer pipeline for expired items</span>
+            <span class="hero-tag">🚚 Smart delivery routing</span>
+          </div>
+        </div>
+
+        <div class="hero-image-card ai-card">
+          <img
+            src="https://images.pexels.com/photos/2998377/pexels-photo-2998377.jpeg?auto=compress&cs=tinysrgb&w=700"
+            alt="Farmer in field"
+          />
+          <div class="hero-image-stats">
+            <div style="font-size:0.8rem; margin-bottom:0.2rem;">
+              Live snapshot (demo)
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+              <div>
+                <strong>50+</strong><br />
+                <span>Active farmers</span>
+              </div>
+              <div>
+                <strong>120+</strong><br />
+                <span>Daily orders</span>
+              </div>
+              <div>
+                <strong>78%</strong><br />
+                <span>Food waste reduced</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY GREENBASKET -->
+      <section class="reveal-on-scroll" style="margin-top:1.2rem;">
+        <div class="section-header">
+          <div class="section-title">Why GreenBasket?</div>
+          <p class="section-subtitle">
+            Instead of complex apps, GreenBasket uses a clean web UI so even first-time smartphone users
+            can add products, track sales and manage near-expiry stock.
+          </p>
+        </div>
+
+        <div class="simple-grid">
+          <article class="card ai-card">
+            <div class="card-title">Farmer-friendly interface</div>
+            <p class="card-subtitle">
+              Simple forms, large buttons and language support (English, Tamil, Kannada)
+              in the farmer panel so they can use it every day.
+            </p>
+            <ul style="font-size:0.8rem; margin-left:1rem; margin-top:0.4rem;">
+              <li>No confusing menus, only what farmers need.</li>
+              <li>Quick product entry with price, quantity and expiry.</li>
+              <li>Best-performing farmers highlighted to motivate others.</li>
+            </ul>
+          </article>
+
+          <article class="card ai-card">
+            <div class="card-title">Smart customer experience</div>
+            <p class="card-subtitle">
+              Customers get a modern shop page with filters, search, trending carousel
+              and a simple basket with dummy checkout.
+            </p>
+            <ul style="font-size:0.8rem; margin-left:1rem; margin-top:0.4rem;">
+              <li>Sort by freshness or price.</li>
+              <li>AI picks & trending items highlighted.</li>
+              <li>Clear product images and farmer info.</li>
+            </ul>
+          </article>
+
+          <article class="card ai-card">
+            <div class="card-title">Sustainability built-in</div>
+            <p class="card-subtitle">
+              Near-expiry products are flagged for composting, not thrown away.
+            </p>
+            <ul style="font-size:0.8rem; margin-left:1rem; margin-top:0.4rem;">
+              <li>Expired items → fertilizer center page.</li>
+              <li>Delivery panel optimises routes to lower fuel use.</li>
+              <li>Admin dashboard shows food waste reduction metrics.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- FARMER-TO-CUSTOMER JOURNEY -->
+      <section class="reveal-on-scroll" style="margin-top:1.8rem;">
+        <div class="simple-grid">
+          <div class="card">
+            <div class="section-header">
+              <div class="section-title">Farmer → Platform → Customer</div>
+              <p class="section-subtitle">
+                A complete flow from product creation to delivery and composting,
+                all visible in different panels.
+              </p>
+            </div>
+            <div class="timeline">
+              <div class="timeline-step">
+                <div class="timeline-step-title">1. Farmer adds product</div>
+                <div class="timeline-step-body">
+                  Using the Farmer Panel, they enter name, category, price, quantity,
+                  expiry date and optional product image.
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-step-title">2. Product appears in Shop</div>
+                <div class="timeline-step-body">
+                  Customers see it in the Shop page with category filters,
+                  trending section and AI recommendations.
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-step-title">3. Customer creates order</div>
+                <div class="timeline-step-body">
+                  Items go into a basket, and a dummy checkout triggers a backend order
+                  record (for demo, no real payment).
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-step-title">4. Delivery panel groups routes</div>
+                <div class="timeline-step-body">
+                  Orders are grouped into local clusters so each delivery run covers
+                  multiple customers with minimum distance.
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-step-title">5. Near-expiry items → Fertilizer center</div>
+                <div class="timeline-step-body">
+                  Any unsold or expiring items are flagged on the Fertilizer Center page,
+                  where they can be sent to compost partners instead of landfill.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top categories with images -->
+          <div class="card ai-card">
+            <div class="section-header">
+              <div class="section-title">Top categories on GreenBasket</div>
+              <p class="section-subtitle">
+                The project demo focuses on these four categories, but the backend supports more.
+              </p>
+            </div>
+            <div class="simple-grid">
+              <article>
+                <img
+                  class="category-card-img"
+                  src="https://images.pexels.com/photos/143133/pexels-photo-143133.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Vegetables"
+                />
+                <div class="card-title" style="font-size:0.9rem;">Seasonal vegetables</div>
+                <p style="font-size:0.8rem;">
+                  Tomatoes, greens, carrots, brinjal and more from nearby farms.
+                </p>
+              </article>
+              <article>
+                <img
+                  class="category-card-img"
+                  src="https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Fruits"
+                />
+                <div class="card-title" style="font-size:0.9rem;">Fresh fruits</div>
+                <p style="font-size:0.8rem;">
+                  Mangoes, bananas, pomegranates, grapes — prioritised by freshness.
+                </p>
+              </article>
+              <article>
+                <img
+                  class="category-card-img"
+                  src="https://images.pexels.com/photos/4194626/pexels-photo-4194626.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Grains"
+                />
+                <div class="card-title" style="font-size:0.9rem;">Grains & pulses</div>
+                <p style="font-size:0.8rem;">
+                  Brown rice, millets and dals with clear pricing per kg.
+                </p>
+              </article>
+              <article>
+                <img
+                  class="category-card-img"
+                  src="https://images.pexels.com/photos/1431330/pexels-photo-1431330.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Dairy"
+                />
+                <div class="card-title" style="font-size:0.9rem;">Dairy & others</div>
+                <p style="font-size:0.8rem;">
+                  A2 milk, curd, ghee and honey directly sourced from trusted partners.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPACT & STATS -->
+      <section class="reveal-on-scroll" style="margin-top:1.8rem;">
+        <div class="card">
+          <div class="section-header">
+            <div class="section-title">Impact snapshot (demo metrics)</div>
+            <p class="section-subtitle">
+              These values are shown in the Admin Dashboard to illustrate sustainability
+              and platform reach.
+            </p>
+          </div>
+          <div class="stats-row">
+            <div class="stat-block">
+              <div class="stat-number">320+</div>
+              <div class="stat-label">Registered customers</div>
+              <p style="font-size:0.75rem; margin-top:0.3rem;">
+                Users who can browse local produce and place orders through the Shop.
+              </p>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number">48</div>
+              <div class="stat-label">Active farmers</div>
+              <p style="font-size:0.75rem; margin-top:0.3rem;">
+                Farmers using the simple farmer panel to add and manage products.
+              </p>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number">76%</div>
+              <div class="stat-label">Food waste diverted</div>
+              <p style="font-size:0.75rem; margin-top:0.3rem;">
+                Portion of near-expiry stock routed to compost instead of landfill (demo).
+              </p>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number">18</div>
+              <div class="stat-label">Daily delivery routes</div>
+              <p style="font-size:0.75rem; margin-top:0.3rem;">
+                Bundled into clusters through the Delivery Panel to reduce fuel usage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS & AI CARD -->
+      <section class="reveal-on-scroll" style="margin-top:1.8rem;">
+        <div class="simple-grid">
+          <div class="card ai-card">
+            <div class="section-header">
+              <div class="section-title">Voices from the ecosystem</div>
+              <p class="section-subtitle">
+                Short testimonials that explain the benefits for each role
+                — farmer, customer, and admin.
+              </p>
+            </div>
+            <article style="margin-bottom:0.7rem;">
+              <div class="testimonial-name">Ravi Kumar</div>
+              <div class="testimonial-role">Vegetable farmer, Coimbatore</div>
+              <p style="font-size:0.8rem; margin-top:0.2rem;">
+                “I only see one simple form. I can add my day’s harvest in a few taps,
+                and I know which items are close to expiry thanks to the warnings.”
+              </p>
+            </article>
+            <article style="margin-bottom:0.7rem;">
+              <div class="testimonial-name">Leena</div>
+              <div class="testimonial-role">Customer</div>
+              <p style="font-size:0.8rem; margin-top:0.2rem;">
+                “I like seeing the farmer’s name on each product. The trending carousel
+                makes it easy to quickly pick what’s fresh this week.”
+              </p>
+            </article>
+            <article>
+              <div class="testimonial-name">Admin view (project mentor)</div>
+              <div class="testimonial-role">Dashboard user</div>
+              <p style="font-size:0.8rem; margin-top:0.2rem;">
+                “The admin panel shows not just usage numbers, but also sustainability impact,
+                which aligns with the ‘sustainable e-commerce’ objective.”
+              </p>
+            </article>
+          </div>
+
+          <div class="card ai-card">
+            <div class="section-header">
+              <div class="section-title">How AI is used (lightweight & explainable)</div>
+              <p class="section-subtitle">
+                This mini-project focuses on simple, demo-friendly AI logic rather than heavy models.
+              </p>
+            </div>
+            <ul style="font-size:0.8rem; margin-left:1rem;">
+              <li>
+                <strong>Freshness & trending scores:</strong> products receive scores based on
+                created date, organic tag and demo popularity values.
+              </li>
+              <li>
+                <strong>Expiring soon logic:</strong> products with expiry date within a few days
+                appear automatically in the Fertilizer Center page.
+              </li>
+              <li>
+                <strong>Route grouping concept:</strong> delivery orders are grouped into
+                clusters in the Delivery Panel (conceptual for now, but extendable).
+              </li>
+            </ul>
+            <p style="font-size:0.8rem; margin-top:0.5rem;">
+              The focus is on showing how AI <em>could</em> integrate into a sustainable
+              supply chain, while keeping the implementation understandable for students.
+            </p>
+          </div>
+        </div>
+      </section>
+
+            <!-- FARMER STORIES TEASER -->
+      <section class="reveal-on-scroll" style="margin-top:1.8rem;">
+        <div class="simple-grid">
+          <div class="card ai-card">
+            <div class="section-header">
+              <div class="section-title">Farmer stories & portfolios</div>
+              <p class="section-subtitle">
+                Customers can see who grows their food. Each farmer gets a small
+                portfolio page with photos, speciality, rating and a story reel.
+              </p>
+            </div>
+            <p style="font-size:0.85rem; margin-bottom:0.5rem;">
+              This increases trust and makes the marketplace feel more human.
+              Instead of buying from an anonymous seller, customers see the real
+              faces, farms and families behind each product.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+              <a href="farmer-portfolio.html" class="btn btn-primary">
+                View Farmer Stories
+              </a>
+              <span style="font-size:0.8rem; color:#666;">
+                Meet 10+ demo farmers with Instagram-style story reels.
+              </span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div class="section-title">Example farmer cards</div>
+              <p class="section-subtitle">
+                A preview of how a single farmer appears in the portfolio page.
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.7rem;">
+              <div style="display:flex; gap:0.6rem; align-items:center;">
+                <img src="https://images.pexels.com/photos/2998377/pexels-photo-2998377.jpeg?auto=compress&cs=tinysrgb&w=120"
+                     alt="Ravi Kumar" style="width:50px; height:50px; border-radius:999px; object-fit:cover;" />
+                <div style="font-size:0.8rem;">
+                  <div style="font-weight:600;">Ravi Kumar</div>
+                  <div style="color:#777;">Coimbatore • Leafy vegetables</div>
+                  <div>Rating: ⭐ 4.8 / 5</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.6rem; align-items:center;">
+                <img src="https://images.pexels.com/photos/2872278/pexels-photo-2872278.jpeg?auto=compress&cs=tinysrgb&w=120"
+                     alt="Meera Gowda" style="width:50px; height:50px; border-radius:999px; object-fit:cover;" />
+                <div style="font-size:0.8rem;">
+                  <div style="font-weight:600;">Meera Gowda</div>
+                  <div style="color:#777;">Mysuru • Mango & jackfruit</div>
+                  <div>Rating: ⭐ 4.9 / 5</div>
+                </div>
+              </div>
+              <p style="font-size:0.75rem; color:#777;">
+                In the actual <strong>Farmer Stories</strong> page, each farmer also has
+                a story reel: a mini slider that cycles through photos of their farm.
+              </p>
+            </div>
+          </div> 
+        </div>
+      </section>
+
+      <!-- CONTACT & FOOTER -->
+      <section class="reveal-on-scroll" style="margin-top:2rem; margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-header">
+            <div class="section-title">Contact & project details</div>
+            <p class="section-subtitle">
+              This section is for your mini-project submission: you can explain team members,
+              guide info, tech stack, and how to run the system (backend + frontend).
+            </p>
+          </div>
+
+          <div class="contact-layout">
+            <div>
+              <h3 class="card-title" style="margin-bottom:0.4rem;">Mini project summary</h3>
+              <ul style="font-size:0.8rem; margin-left:1rem;">
+                <li>Frontend: HTML, CSS, vanilla JS (no React).</li>
+                <li>Backend: Node.js, Express, MongoDB.</li>
+                <li>Auth: JWT-based login for farmer, customer, admin.</li>
+                <li>
+                  Panels: Customer Shop, Farmer Panel, Admin Dashboard, Fertilizer Center, Delivery Panel.
+                </li>
+                <li>Dummy payment success for checkout (no real gateway).</li>
+              </ul>
+              <p class="footer-meta">
+                You can describe implementation details like routes, models, and how AI-like behaviour
+                (freshness, expiring soon, routing) is implemented.
+              </p>
+            </div>
+            <div>
+              <h3 class="card-title" style="margin-bottom:0.4rem;">Quick contact form (UI only)</h3>
+              <form class="form" id="contact-form">
+                <div class="form-row">
+                  <div>
+                    <div class="label">Name</div>
+                    <input type="text" class="input" name="name" required />
+                  </div>
+                  <div>
+                    <div class="label">Email</div>
+                    <input type="email" class="input" name="email" required />
+                  </div>
+                </div>
+                <div>
+                  <div class="label">Message</div>
+                  <textarea class="textarea" name="message" rows="3"
+                    placeholder="Eg: Requesting a demo or sharing feedback..."></textarea>
+                </div>
+                <div id="contact-msg" style="font-size:0.8rem; min-height:1.2rem;"></div>
+                <button type="submit" class="btn btn-primary">Send (demo)</button>
+              </form>
+              <p class="footer-meta">
+                This form is purely UI in the mini-project. In a real deployment, it would send
+                emails or store feedback in the database.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

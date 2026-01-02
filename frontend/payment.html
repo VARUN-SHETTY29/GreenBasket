@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Secure Payment</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/payment.js" defer></script>
+
+  <style>
+    .payment-layout {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .payment-layout { grid-template-columns: 1fr; }
+    }
+    .method {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.6rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .method.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .secure-box {
+      font-size: 0.75rem;
+      color: #2e7d32;
+      background: rgba(76,175,80,0.1);
+      border-radius: 10px;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .hidden { display:none; }
+    .processing {
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo-circle">GB</div>
+      <div>
+        <div class="logo-text-main">GreenBasket</div>
+        <div class="logo-text-sub">Secure Payment</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="customer.html">Shop</a>
+      <a href="customer-orders.html">My Orders</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="payment-layout">
+
+      <!-- LEFT -->
+      <div class="card">
+        <div class="card-title">Choose payment method</div>
+        <p class="card-subtitle">All payments are simulated for demo purposes.</p>
+
+        <div id="methods">
+          <div class="method active" data-method="upi">📱 UPI (Google Pay / PhonePe)</div>
+          <div class="method" data-method="card">💳 Credit / Debit Card</div>
+          <div class="method" data-method="netbanking">🏦 Net Banking</div>
+        </div>
+
+        <!-- UPI -->
+        <div id="upi-box" style="margin-top:0.6rem;">
+          <div class="label">UPI ID</div>
+          <input class="input" placeholder="example@upi" />
+        </div>
+
+        <!-- CARD -->
+        <div id="card-box" class="hidden" style="margin-top:0.6rem;">
+          <div class="form-row">
+            <div>
+              <div class="label">Card Number</div>
+              <input class="input" placeholder="1234 5678 9012 3456" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <div class="label">Expiry</div>
+              <input class="input" placeholder="MM/YY" />
+            </div>
+            <div>
+              <div class="label">CVV</div>
+              <input class="input" placeholder="***" />
+            </div>
+          </div>
+        </div>
+
+        <!-- NETBANKING -->
+        <div id="netbanking-box" class="hidden" style="margin-top:0.6rem;">
+          <div class="label">Select Bank</div>
+          <select class="select">
+            <option>SBI</option>
+            <option>HDFC</option>
+            <option>ICICI</option>
+            <option>Axis Bank</option>
+          </select>
+        </div>
+
+        <button id="pay-btn" class="btn btn-primary" style="margin-top:0.8rem;">
+          Pay ₹0 (Demo)
+        </button>
+
+        <p id="pay-msg" style="font-size:0.8rem; margin-top:0.4rem;"></p>
+
+        <div class="secure-box">
+          🔒 256-bit SSL Encryption • PCI-DSS Compliant • Secure Payment Gateway (Demo)
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="card ai-card">
+        <div class="card-title">Payment summary</div>
+        <ul style="font-size:0.85rem; margin-left:1rem;">
+          <li>Order amount: ₹0.00</li>
+          <li>GST: ₹0.00</li>
+          <li><strong>Total payable: ₹0.00</strong></li>
+        </ul>
+        <p style="font-size:0.75rem; margin-top:0.4rem;">
+          This is a dummy gateway used only for academic demonstration.
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Delivery Panel</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/delivery.js" defer></script>
+
+  <style>
+    .delivery-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .delivery-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    .route-list {
+      list-style: none;
+      font-size: 0.8rem;
+      margin-top: 0.6rem;
+    }
+    .route-card {
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 0.7rem;
+      margin-bottom: 0.4rem;
+      background: rgba(255,255,255,0.8);
+    }
+    body.dark-mode .route-card {
+      background: rgba(0,0,0,0.4);
+    }
+    .status-pill {
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+    .status-pill[data-status="pending"] {
+      background: rgba(255, 193, 7, 0.1);
+      color: #ff8f00;
+    }
+    .status-pill[data-status="out_for_delivery"] {
+      background: rgba(33, 150, 243, 0.1);
+      color: #1976d2;
+    }
+    .status-pill[data-status="delivered"] {
+      background: rgba(76, 175, 80, 0.1);
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">Delivery Panel</div>
+          <div class="logo-text-sub">See and update daily routes</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="customer-orders.html">My Orders</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="admin.html">Admin</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- shown only if NOT admin -->
+    <section id="delivery-warning" class="card" style="display:none; margin-top:1rem;">
+      <div class="card-title">Access restricted</div>
+      <p class="card-subtitle">
+        Please login as an <strong>Admin / Delivery partner</strong> to see and update routes.
+      </p>
+      <a href="login.html" class="btn btn-primary" style="margin-top:0.5rem;">Go to Login</a>
+    </section>
+
+    <!-- main delivery UI (hidden by JS when not admin) -->
+    <main id="delivery-main" style="display:none;">
+      <section class="hero">
+        <div>
+          <h1 class="hero-main-title">
+            Smarter delivery routes, <span class="hero-highlight">less fuel used</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Orders are grouped into clusters so a single route can serve multiple customers
+            in the same locality.
+          </p>
+          <div class="badge" style="margin-top:0.5rem;">
+            <span class="badge-dot"></span>
+            <span data-ai-typing="Clustering orders by pin code... | Computing shortest path for each rider... | Balancing workload across delivery partners..."></span>
+          </div>
+        </div>
+        <div class="card ai-card">
+          <div class="card-title">Today’s load</div>
+          <p class="card-subtitle">Summary of routes & approximate travel distance.</p>
+          <ul style="font-size:0.8rem; margin-left:1rem;" id="delivery-overview"></ul>
+        </div>
+      </section>
+
+      <section class="delivery-layout">
+        <div class="card">
+          <div class="card-title">Routes & stops</div>
+          <p class="card-subtitle">
+            Click on the status badge to cycle:
+            <strong>Pending → Out for delivery → Delivered</strong>.
+          </p>
+          <ul id="routes-list" class="route-list"></ul>
+          <p id="delivery-empty" style="font-size:0.8rem; margin-top:0.4rem;"></p>
+        </div>
+
+        <div class="card ai-card">
+          <div class="card-title">Rider notes</div>
+          <p class="card-subtitle">
+            Quick notes and special instructions for riders. This can later be
+            linked to a mobile app.
+          </p>
+          <textarea id="rider-notes" class="textarea" rows="6"
+            placeholder="Eg: Leave package at security if customer is not available..."></textarea>
+          <button id="save-notes-btn" class="btn btn-primary" style="margin-top:0.6rem;">
+            Save notes (device only)
+          </button>
+          <p id="notes-msg" style="font-size:0.8rem; min-height:1.2rem; margin-top:0.3rem;"></p>
+          <p style="font-size:0.75rem; margin-top:0.4rem;">
+            Notes are saved only in this browser (localStorage) just for demo.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+

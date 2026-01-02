@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Farmer Panel</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/farmer.js" defer></script>
+
+  <style>
+    .farmer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1.1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .farmer-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    .product-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 0.6rem;
+    }
+    .product-table th,
+    .product-table td {
+      padding: 0.4rem 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .expiry-badge {
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid transparent;
+    }
+    .expiry-ok {
+      background: rgba(76, 175, 80, 0.08);
+      color: #2e7d32;
+      border-color: rgba(76, 175, 80, 0.4);
+    }
+    .expiry-soon {
+      background: rgba(255, 193, 7, 0.08);
+      color: #ff8f00;
+      border-color: rgba(255, 193, 7, 0.6);
+    }
+    .expiry-expired {
+      background: rgba(244, 67, 54, 0.08);
+      color: #c62828;
+      border-color: rgba(244, 67, 54, 0.6);
+    }
+    .voice-btn {
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.9);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .voice-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">GreenBasket</div>
+          <div class="logo-text-sub">Farmer Panel</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="customer-orders.html">My Orders</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="farmer-portfolio.html">Farmer Stories</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="farmer-layout">
+      <!-- LEFT: product form + list -->
+      <section>
+        <div class="card">
+          <div class="card-title">Add new harvest</div>
+          <p class="card-subtitle">
+            Simple form for daily produce. You can also use the microphone 🎤
+            to fill the form (voice in English).
+          </p>
+
+          <form id="product-form" class="form" style="margin-top:0.6rem;">
+            <div class="form-row">
+              <div style="flex:2;">
+                <div class="label">Product name</div>
+                <input type="text" class="input" name="name" required />
+              </div>
+              <div style="flex:1;">
+                <div class="label">Category</div>
+                <select name="category" class="select">
+                  <option value="vegetables">Vegetables</option>
+                  <option value="fruits">Fruits</option>
+                  <option value="grains">Grains</option>
+                  <option value="dairy">Dairy</option>
+                  <option value="others">Others</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <div class="label">Price per kg</div>
+                <input type="number" class="input" name="pricePerKg" step="1" required />
+              </div>
+              <div>
+                <div class="label">Quantity (kg)</div>
+                <input type="number" class="input" name="availableQtyKg" step="1" required />
+              </div>
+              <div>
+                <div class="label">Expiry date</div>
+                <input type="date" class="input" name="expiryDate" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="isOrganic" />
+                  <span>Organic</span>
+                </label>
+              </div>
+              <div style="flex:1;">
+                <div class="label">Image URL (optional)</div>
+                <input type="url" class="input" name="imageUrl" />
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.4rem;">
+              <button type="submit" class="btn btn-primary">Save product</button>
+              <button type="button" id="voice-btn" class="voice-btn">
+                🎤 Voice input
+              </button>
+            </div>
+
+            <p id="product-message" style="font-size:0.8rem; min-height:1.2rem; margin-top:0.4rem;"></p>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div class="card-title">Your products</div>
+          <p class="card-subtitle">
+            Expiry colours: <span class="expiry-badge expiry-ok">OK</span>,
+            <span class="expiry-badge expiry-soon">Expiring soon</span>,
+            <span class="expiry-badge expiry-expired">Expired</span>.
+            Suggested discount helps reduce waste.
+          </p>
+
+          <table class="product-table" id="farmer-products-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price /kg</th>
+                <th>Qty (kg)</th>
+                <th>Expiry</th>
+                <th>Suggestion</th>
+              </tr>
+            </thead>
+            <tbody id="farmer-products-body"></tbody>
+          </table>
+          <p id="farmer-products-empty" style="font-size:0.8rem; margin-top:0.4rem;"></p>
+        </div>
+      </section>
+
+      <!-- RIGHT: smart suggestions & price prediction -->
+      <aside>
+        <div class="card ai-card">
+          <div class="card-title">Smart harvest suggestion</div>
+          <p class="card-subtitle">
+            Based on your current stock and demo demand, we suggest what to
+            harvest more today.
+          </p>
+          <ul id="harvest-suggestions" style="font-size:0.8rem; margin-left:1rem; margin-top:0.5rem;"></ul>
+        </div>
+
+        <div class="card ai-card" style="margin-top:1rem;">
+          <div class="card-title">Live price prediction</div>
+          <p class="card-subtitle">
+            Simple simulation that shows tomorrow’s predicted price for key items.
+          </p>
+          <ul id="price-predictions" style="font-size:0.8rem; margin-left:1rem; margin-top:0.5rem;"></ul>
+          <p style="font-size:0.75rem; color:#777; margin-top:0.4rem;">
+            In a real system this could be driven by real market data. Here we
+            use a light-weight formula (±5–10%).
+          </p>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div class="card-title">Expiry alerts</div>
+          <p class="card-subtitle" id="expiry-summary">
+            No alerts yet.
+          </p>
+        </div>
+                <div class="card ai-card" style="margin-top:1rem;">
+          <div class="card-title">Your public story on GreenBasket</div>
+          <p class="card-subtitle">
+            We are building a public page that highlights top farmers with
+            photos, location, speciality and ratings.
+          </p>
+          <p style="font-size:0.8rem; margin-top:0.4rem;">
+            In the demo, you can see how this looks on the 
+            <strong>Farmer Stories</strong> page. In a real deployment, your
+            profile would be generated from your farm details and photos.
+          </p>
+          <a href="farmer-portfolio.html" class="btn btn-ghost" style="margin-top:0.5rem; font-size:0.8rem;">
+            Preview Farmer Stories
+          </a>
+          <p style="font-size:0.75rem; color:#777; margin-top:0.4rem;">
+            This makes the marketplace more transparent and builds trust with customers.
+          </p>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

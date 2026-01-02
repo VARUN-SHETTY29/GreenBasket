@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Farmer Stories</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/farmer-portfolio.js" defer></script>
+
+  <style>
+    .farmer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .farmer-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .farmer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      object-fit: cover;
+    }
+    .story-reel {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    .story-reel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .story-indicators {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 3px;
+    }
+    .story-indicators span {
+      width: 18px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.5);
+    }
+    .story-indicators span.active {
+      background: rgba(76,175,80,0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">GreenBasket</div>
+          <div class="logo-text-sub">Farmer Stories & Portfolios</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="customer-orders.html">My Orders</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="farmer-portfolio.html">Farmer Stories</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 class="hero-main-title">
+            Meet the <span class="hero-highlight">farmers behind your basket</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Story reels show a glimpse of each farm: fields, harvest, and family. 
+            This builds trust and highlights the true heroes of the platform.
+          </p>
+        </div>
+        <div class="card ai-card">
+          <div class="card-title">What is a story reel?</div>
+          <p class="card-subtitle">
+            A lightweight, Instagram-style slider that cycles through 2–3 photos
+            from each farm. In a real deployment, these images would be uploaded
+            by farmers themselves.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Top 10 farmers on GreenBasket (demo)</div>
+        <p class="card-subtitle">
+          Each card shows location, speciality, rating, and a story reel.
+        </p>
+        <div id="farmer-portfolio-grid" class="farmer-grid"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Finance Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/admin-finance.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      padding: 0.45rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo-circle">GB</div>
+    <div>
+      <div class="logo-text-main">Finance & Growth</div>
+      <div class="logo-text-sub">Admin Analytics Dashboard</div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="admin.html">← Back to Admin</a>
+    <a href="index.html">Home</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<main>
+  <section id="finance-warning" class="card" style="display:none;">
+    <div class="card-title">Admin login required</div>
+    <a href="login.html" class="btn btn-primary">Login</a>
+  </section>
+
+  <section id="finance-main" style="display:none;">
+
+    <!-- METRICS -->
+    <div class="stats-grid">
+      <div class="card ai-card">
+        <div class="card-title">Total Revenue</div>
+        <h2 id="total-revenue">₹0</h2>
+      </div>
+      <div class="card ai-card">
+        <div class="card-title">Total Orders</div>
+        <h2 id="total-orders">0</h2>
+      </div>
+      <div class="card ai-card">
+        <div class="card-title">Avg Order Value</div>
+        <h2 id="avg-order">₹0</h2>
+      </div>
+      <div class="card ai-card">
+        <div class="card-title">Today Revenue</div>
+        <h2 id="today-revenue">₹0</h2>
+      </div>
+    </div>
+    
+    <!-- CHARTS -->
+<section class="simple-grid" style="margin-top:1rem;">
+  <div class="card ai-card">
+    <div class="card-title">Revenue Growth</div>
+    <canvas id="revenueChart" height="180"></canvas>
+  </div>
+
+  <div class="card ai-card">
+    <div class="card-title">Product-wise Sales</div>
+    <canvas id="productChart" height="180"></canvas>
+  </div>
+
+  <div class="card ai-card">
+    <div class="card-title">Farmer-wise Revenue</div>
+    <canvas id="farmerChart" height="180"></canvas>
+  </div>
+</section>
+
+    <!-- ORDERS -->
+    <section class="card" style="margin-top:1rem;">
+      <div class="card-title">All Orders</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Products</th>
+            <th>Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table"></tbody>
+      </table>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="simple-grid" style="margin-top:1rem;">
+      <div class="card ai-card">
+        <div class="card-title">Product-wise Sales</div>
+        <ul id="product-sales"></ul>
+      </div>
+      <div class="card ai-card">
+        <div class="card-title">Farmer-wise Revenue</div>
+        <ul id="farmer-revenue"></ul>
+      </div>
+    </section>
+
+  </section>
+</main>
+
+</div>
+</body>
+</html>

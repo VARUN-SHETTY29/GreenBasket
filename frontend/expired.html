@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Fertilizer Center</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/expired.js" defer></script>
+
+  <style>
+    .expired-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .expired-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    .expired-list {
+      list-style: none;
+      font-size: 0.8rem;
+    }
+    .expired-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .badge-expired {
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(244, 67, 54, 0.06);
+      color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">Fertilizer Center</div>
+          <div class="logo-text-sub">Handle near-expiry & expired produce</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 class="hero-main-title">
+            Turn unsold food into <span class="hero-highlight">organic fertilizer</span>.
+          </h1>
+          <p class="hero-subtitle">
+            AI flags products that are close to expiry so farmers can route them to composting
+            partners instead of landfills.
+          </p>
+          <div class="badge" style="margin-top:0.5rem;">
+            <span class="badge-dot"></span>
+            <span data-ai-typing="Scanning expiry dates across all farms... | Grouping near-expiry items by location... | Calculating compost capacity at partner centers..."></span>
+          </div>
+        </div>
+        <div class="card ai-card">
+          <div class="card-title">Composting partners</div>
+          <p class="card-subtitle">Where expired produce is converted into fertilizer.</p>
+          <ul style="font-size:0.8rem; margin-left:1rem;">
+            <li>GreenSoil Fertilizers – Coimbatore</li>
+            <li>EcoGrow Composting – Mysuru</li>
+            <li>UrbanSoil Labs – Bengaluru</li>
+          </ul>
+          <p style="font-size:0.75rem; margin-top:0.5rem;">
+            Each center reports back how many kilos of compost were created
+            and which farmers received it for improving soil health.
+          </p>
+        </div>
+      </section>
+
+      <section class="expired-layout">
+        <div class="card">
+          <div class="card-title">Near-expiry products</div>
+          <p class="card-subtitle">
+            These items should be either discounted heavily or moved to compost.
+            (Data is demo or from /api/ai/expiring-soon if available.)
+          </p>
+          <ul id="expired-list" class="expired-list"></ul>
+        </div>
+
+        <div class="card ai-card">
+          <div class="card-title">Compost batches</div>
+          <p class="card-subtitle">
+            Track how much compost was generated and which farms received it.
+          </p>
+          <ul id="compost-list" style="font-size:0.8rem; margin-left:1rem;"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

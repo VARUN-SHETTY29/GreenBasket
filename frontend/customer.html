@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GreenBasket | Shop</title>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/ui-effects.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/customer.js" defer></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .shop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .shop-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.4rem 0 0.6rem;
+    }
+    .chip {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: rgba(255,255,255,0.8);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chip.chip-active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Product cards with image */
+    .product-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .product-image {
+      width: 90px;
+      height: 90px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: #eee;
+    }
+    body.dark-mode .product-image {
+      background: #222;
+    }
+    .product-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .product-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #666;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      margin-top: 0.2rem;
+    }
+    .product-tag {
+      padding: 0.12rem 0.4rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .pill-status {
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid var(--border-color);
+    }
+
+    .cart-sticky {
+      position: sticky;
+      top: 5.5rem;
+    }
+    .cart-items {
+      list-style: none;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.25rem 0;
+    }
+
+    /* TRENDING CAROUSEL */
+    .trending-section {
+      margin-bottom: 1.5rem;
+    }
+    .carousel-shell {
+      position: relative;
+      margin-top: 0.6rem;
+    }
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.8rem;
+      scroll-behavior: smooth;
+      padding-bottom: 0.2rem;
+    }
+    .carousel-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    .carousel-track::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.18);
+      border-radius: 999px;
+    }
+    body.dark-mode .carousel-track::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.25);
+    }
+    .carousel-item {
+      min-width: 180px;
+      max-width: 200px;
+      flex: 0 0 auto;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      backdrop-filter: blur(6px);
+    }
+    .carousel-btn-left { left: -10px; }
+    .carousel-btn-right { right: -10px; }
+    body.dark-mode .carousel-btn {
+      background: rgba(0,0,0,0.4);
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- NAV -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle">GB</div>
+        <div>
+          <div class="logo-text-main">GreenBasket</div>
+          <div class="logo-text-sub">Shop</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="customer.html">Shop</a>
+        <a href="farmer.html">Farmer Panel</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Login</a>
+        <button class="theme-toggle-btn" type="button" data-theme-toggle>
+          <span>🌓</span><span class="theme-label">Light</span>
+        </button>
+      </nav>
+    </header>
+    
+    <!-- MAIN -->
+    <main>
+      <!-- HERO + AI strip -->
+      <section class="hero">
+        <div>
+          <h1 class="hero-main-title">
+            Fresh produce, <span class="hero-highlight">direct from nearby farms</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Browse seasonal fruits, vegetables, grains and dairy.
+            Our simple AI helps you pick the freshest items with minimum food miles.
+          </p>
+
+          <div class="card ai-card" style="margin-top: 1rem; padding: 0.8rem 1rem;">
+            <div class="card-title" style="font-size: 0.95rem;">Smart suggestions</div>
+            <p style="font-size:0.8rem; margin-top:0.2rem;">
+              <span data-ai-typing="Checking which products were harvested today... | Matching you with farmers in a 50km radius... | Prioritising items that would otherwise go to waste..."></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card ai-card">
+  <div class="card-title">AI picks for you</div>
+  <p class="card-subtitle">
+    Recommended based on freshness & popularity. Choose a mood to personalise suggestions.
+  </p>
+
+  <div style="margin-bottom:0.5rem; font-size:0.8rem;">
+    Mood:
+    <button type="button" class="chip" data-mood="neutral">😌 Neutral</button>
+    <button type="button" class="chip" data-mood="happy">😊 Happy</button>
+    <button type="button" class="chip" data-mood="tired">😩 Tired</button>
+    <button type="button" class="chip" data-mood="sleepy">😴 Sleepy</button>
+    <button type="button" class="chip" data-mood="energetic">💪 Energetic</button>
+  </div>
+
+  <div id="ai-reco-list" class="simple-grid"></div>
+</div>
+
+      </section>
+
+      <!-- TRENDING SECTION + CAROUSEL -->
+      <section class="trending-section">
+        <div class="card">
+          <div class="card-title">Trending this week</div>
+          <p class="card-subtitle">
+            High-demand items that many customers are adding to their baskets.
+          </p>
+
+          <div class="carousel-shell">
+            <button class="carousel-btn carousel-btn-left" id="trend-left">‹</button>
+            <button class="carousel-btn carousel-btn-right" id="trend-right">›</button>
+            <div id="trending-track" class="carousel-track">
+              <!-- customer.js fills carousel -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOP + CART -->
+      <section class="shop-layout">
+        <!-- PRODUCTS -->
+        <div>
+          <div class="card">
+            <div class="card-title">All products</div>
+            <div class="form-row" style="margin-top:0.6rem;">
+              <div style="flex:2;">
+                <input
+                  id="search-input"
+                  type="text"
+                  class="input"
+                  placeholder="Search by name, farmer, category..."
+                />
+              </div>
+              <div style="flex:1;">
+                <select id="sort-select" class="select">
+                  <option value="fresh">Sort by freshness</option>
+                  <option value="price-asc">Price: Low → High</option>
+                  <option value="price-desc">Price: High → Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <button class="chip chip-active" data-filter="all">All</button>
+              <button class="chip" data-filter="vegetables">Vegetables</button>
+              <button class="chip" data-filter="fruits">Fruits</button>
+              <button class="chip" data-filter="grains">Grains</button>
+              <button class="chip" data-filter="dairy">Dairy</button>
+              <button class="chip" data-filter="organic">Organic only</button>
+            </div>
+          </div>
+
+          <div id="product-grid" class="simple-grid" style="margin-top:0.9rem;">
+            <!-- customer.js fills -->
+          </div>
+
+          <p id="product-empty-msg" style="font-size:0.8rem; margin-top:0.6rem;"></p>
+        </div>
+
+        <!-- CART -->
+        <aside class="cart-sticky">
+          <div class="card ai-card">
+            <div class="card-title">Your basket</div>
+            <p class="card-subtitle">
+              Add items to your basket and place a dummy order (no real payment).
+            </p>
+            <ul id="cart-items" class="cart-items"></ul>
+
+            <div style="display:flex; justify-content:space-between; margin-top:0.6rem; font-size:0.9rem;">
+              <span>Total</span>
+              <strong>₹<span id="cart-total">0.00</span></strong>
+            </div>
+
+            <button id="checkout-btn" class="btn btn-primary" style="margin-top:0.6rem;">
+              Dummy checkout
+            </button>
+            <p id="checkout-msg" style="font-size:0.8rem; min-height:1.2rem; margin-top:0.3rem;"></p>
+
+            <p style="font-size:0.7rem; margin-top:0.4rem; color:#777;">
+              Note: This is a demo checkout. In the full system it would place an order and
+              show up on the delivery panel.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
